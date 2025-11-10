@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-5 text-center">
+  <h2 class="text-success fw-bold mb-4">AI Payment Assistant 🤖</h2>
+
+  <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+    <div id="chatbox" class="border rounded p-3 text-start" style="height: 300px; overflow-y: auto;">
+      <div class="bot-msg text-success fw-bold">🧠 PayBot: Hello {{ user.username }}! Ready to make your payment?</div>
+      <div class="bot-msg text-success">💬 Please type a payment method (UPI, Card, COD)</div>
+    </div>
+
+    <form id="chat-form" method="POST" class="mt-3 d-flex">
+      {% csrf_token %}
+      <input type="text" name="message" id="user-input" class="form-control me-2" placeholder="Type your message..." required>
+      <button type="submit" class="btn btn-success">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const chatBox = document.getElementById("chatbox");
+  const input = document.getElementById("user-input");
+
+  // Simple AI logic for payment assistant
+  const responses = {
+    "upi": "✅ Great! Payment via UPI completed successfully.",
+    "card": "💳 Payment via Credit/Debit Card successful.",
+    "cod": "📦 Cash on Delivery selected. Pay at delivery time.",
+    "default": "🤖 Sorry, I didn’t understand. Please type UPI, Card, or COD."
+  };
+
+  document.getElementById("chat-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const userMsg = input.value.trim().toLowerCase();
+    const userDiv = document.createElement("div");
+    userDiv.classList.add("text-end", "fw-bold", "my-2");
+    userDiv.innerText = "You: " + input.value;
+    chatBox.appendChild(userDiv);
+
+    const botDiv = document.createElement("div");
+    botDiv.classList.add("text-success", "my-2");
+    botDiv.innerText = "PayBot: " + (responses[userMsg] || responses["default"]);
+    chatBox.appendChild(botDiv);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+    input.value = "";
+  });
+</script>
+
+{% endblock %}

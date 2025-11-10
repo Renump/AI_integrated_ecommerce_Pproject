@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row">
+    <!-- 🌿 Add Product Form -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm p-3">
+        <h4 class="text-center text-success mb-3">Add New Product</h4>
+
+        <form method="POST" enctype="multipart/form-data" action="{% url 'add_product' %}">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter product name" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" name="price" class="form-control" placeholder="Enter price" min="1" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Stock / Quantity</label>
+            <input type="number" name="stock" class="form-control" placeholder="Enter available stock" min="1" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="Enter product description"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success">Add Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 🌿 Product List -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm p-3">
+        <h4 class="text-center text-success mb-3">Product List</h4>
+
+        {% if products %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle text-center">
+            <thead class="table-success">
+              <tr>
+                <th>#</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                  {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
+                  {% else %}
+                    <span class="text-muted">No Image</span>
+                  {% endif %}
+                </td>
+                <td class="fw-semibold">{{ product.name }}</td>
+                <td class="text-success fw-bold">₹{{ product.price }}</td>
+                <td>
+                  {% if product.stock > 0 %}
+                    <span class="badge bg-success">{{ product.stock }}</span>
+                  {% else %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                  {% endif %}
+                </td>
+                <td class="text-muted">{{ product.description|truncatechars:50 }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <p class="text-center text-muted">No products added yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+  <h2 class="text-center text-success fw-bold mb-4">Checkout</h2>
+
+  {% if cart_items %}
+  <div class="card shadow-sm p-4">
+    <h5 class="mb-3 text-secondary">Order Summary</h5>
+
+    <!-- 🛍️ Product Table -->
+    <table class="table align-middle text-center">
+      <thead class="table-success">
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart_items %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.product.price }}</td>
+          <td>₹{{ item.total_price }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- 💰 Total -->
+    <hr>
+    <div class="d-flex justify-content-between fw-bold h5 mb-4">
+      <span>Total</span>
+      <span class="text-success">₹{{ total }}</span>
+    </div>
+
+    <!-- 🟢 Proceed to Payment -->
+    <div class="text-center">
+      <a href="{% url 'payment' %}" class="btn btn-success btn-lg w-50">
+        Proceed to Payment 💳
+      </a>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="text-center py-5">
+    <h4 class="text-muted">Your cart is empty 🛒</h4>
+    <a href="{% url 'products' %}" class="btn btn-success mt-3">Shop Now</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

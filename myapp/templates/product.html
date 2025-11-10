@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+        text-align: center;
+        padding: 60px 0 30px;
+        background-color: #f8f9fa;
+        animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    .page-header h2 {
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .product-card {
+        animation: fadeInUp 1.5s ease-in-out;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        border-radius: 10px;
+        background-color: white;
+        overflow: hidden;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card img {
+        height: 220px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-price {
+        color: #198754;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        color: #198754;
+        border: 1px solid #198754;
+        padding: 10px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+        background-color: #198754;
+        color: white;
+    }
+
+    /* 🌿 Quantity Stepper Design */
+    .quantity-wrapper {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    .quantity-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 20px;
+        font-weight: bold;
+        line-height: 1;
+        padding: 0;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .quantity-btn:hover {
+        background-color: #198754;
+        color: white;
+    }
+
+    .quantity-input {
+        width: 75px;
+        height: 40px;
+        text-align: center;
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+    }
+</style>
+
+<!-- 🌿 Page Header -->
+<div class="page-header">
+    <h2>Our Products</h2>
+    <p class="text-muted">Discover quality products made just for you.</p>
+</div>
+
+<!-- 🌿 Product Grid -->
+<div class="container mb-5">
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card product-card shadow-sm">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+                    <p class="product-price">₹{{ product.price }}</p>
+
+                    {% if product.stock > 0 %}
+                    <!-- ✅ Product In Stock -->
+                    <form method="POST" action="{% url 'add_to_cart' product.id %}" class="add-to-cart-form">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="fw-semibold d-block">Quantity</label>
+                            <div class="quantity-wrapper d-flex justify-content-center align-items-center gap-2">
+                                <button type="button"
+                                        class="btn btn-outline-success quantity-btn decrease-btn"
+                                        data-product="{{ product.id }}">−</button>
+
+                                <input type="number" name="quantity" id="quantity{{ product.id }}"
+                                       class="form-control text-center quantity-input"
+                                       min="1" max="{{ product.stock }}" value="1" required>
+
+                                <button type="button"
+                                        class="btn btn-outline-success quantity-btn increase-btn"
+                                        data-product="{{ product.id }}" data-stock="{{ product.stock }}">+</button>
+                            </div>
+                            <p class="text-muted small mt-2">In stock: {{ product.stock }}</p>
+                        </div>
+
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <button type="submit" class="btn btn-success w-100">Add to Cart</button>
+                    </form>
+                    {% else %}
+                    <!-- ❌ Product Out of Stock -->
+                    <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center mt-4">No products available at the moment.</p>
+        {% endfor %}
+    </div>
+
+    <!-- 🔙 Back to Home -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+    </div>
+</div>
+
+<!-- 🌿 Quantity Stepper Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const increaseButtons = document.querySelectorAll(".increase-btn");
+    const decreaseButtons = document.querySelectorAll(".decrease-btn");
+
+    increaseButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const id = button.dataset.product;
+            const stock = parseInt(button.dataset.stock);
+            const input = document.getElementById("quantity" + id);
+            let current = parseInt(input.value);
+            if (current < stock) {
+                input.value = current + 1;
+            }
+        });
+    });
+
+    decreaseButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const id = button.dataset.product;
+            const input = document.getElementById("quantity" + id);
+            let current = parseInt(input.value);
+            if (current > 1) {
+                input.value = current - 1;
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}

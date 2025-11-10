@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranav Stores</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-success" href="{% url 'home' %}">
+        <i class="bi bi-shop"></i> Pranav Stores
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active text-success{% endif %}" href="{% url 'home' %}">Home</a>
+          </li>
+        </ul>
+
+        <form class="d-flex mx-auto" method="get" action="#">
+          <input class="form-control me-2" type="search" name="q" placeholder="Search products..." aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+
+        <div class="d-flex align-items-center">
+          <a href="{% url 'cart_page' %}" class="btn btn-outline-success me-3">
+            <i class="bi bi-cart-fill"></i> Cart
+          </a>
+          <a href="{% url 'login' %}" class="btn btn-outline-success me-2">Login</a>
+          <a href="{% url 'signup' %}" class="btn btn-success">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  <!-- 💬 Floating Chatbot -->
+  <div id="chatbot" class="position-fixed bottom-0 end-0 m-4" style="z-index: 1050;">
+    <div id="chat-window" class="card shadow-lg" style="width: 300px; display: none; border-radius: 15px;">
+      <div class="card-header bg-success text-white fw-bold d-flex justify-content-between align-items-center">
+        ShopBot 🤖
+        <button id="close-chat" class="btn btn-sm btn-light">×</button>
+      </div>
+      <div class="card-body" id="chat-body" style="height: 250px; overflow-y: auto;">
+        <div class="bot-msg">Hi there! 👋 I'm ShopBot. How can I help you today?</div>
+      </div>
+      <div class="card-footer p-2">
+        <input type="text" id="chat-input" class="form-control" placeholder="Type your message...">
+      </div>
+    </div>
+    <button id="chat-toggle" class="btn btn-success rounded-circle p-3 shadow">
+      💬
+    </button>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+
+  <!-- 🤖 Chatbot Logic -->
+  <script>
+    const toggleBtn = document.getElementById("chat-toggle");
+    const closeBtn = document.getElementById("close-chat");
+    const chatWin = document.getElementById("chat-window");
+    const chatBody = document.getElementById("chat-body");
+    const chatInput = document.getElementById("chat-input");
+
+    toggleBtn.addEventListener("click", () => {
+      chatWin.style.display = "block";
+      toggleBtn.style.display = "none";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      chatWin.style.display = "none";
+      toggleBtn.style.display = "block";
+    });
+
+    const botReplies = {
+      "hi": "👋 Hello! How can I help you today?",
+      "hello": "Hey there! Need help with shopping?",
+      "buy": "🛒 You can browse products and click 'Add to Cart' to buy.",
+      "cart": "🧺 Your cart shows all selected products before checkout.",
+      "payment": "💳 We support UPI, Cards, and Cash on Delivery.",
+      "checkout": "🛍️ Go to your cart and click 'Buy Now' to checkout.",
+      "order": "📦 You can check your past orders in your profile (coming soon!).",
+      "bye": "👋 Goodbye! Have a wonderful shopping day!",
+      "default": "🤖 Sorry, I didn’t understand that. Try asking about 'buy', 'payment', or 'cart'."
+    };
+
+    chatInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter" && chatInput.value.trim() !== "") {
+        const userMsg = chatInput.value.trim();
+        const userDiv = document.createElement("div");
+        userDiv.classList.add("text-end", "fw-bold", "my-2");
+        userDiv.innerText = "You: " + userMsg;
+        chatBody.appendChild(userDiv);
+
+        const botDiv = document.createElement("div");
+        botDiv.classList.add("text-success", "my-2");
+        const response = botReplies[userMsg.toLowerCase()] || botReplies["default"];
+        botDiv.innerText = "ShopBot: " + response;
+        chatBody.appendChild(botDiv);
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+        chatInput.value = "";
+      }
+    });
+  </script>
+
+</body>
+</html>

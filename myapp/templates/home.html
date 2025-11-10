@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* Existing styles */
+    @keyframes fadeInDown {
+        0% { opacity: 0; transform: translateY(-50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-text {
+        animation: fadeInDown 1.5s ease-in-out;
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .sub-text {
+        animation: fadeInUp 2s ease-in-out;
+        color: #333;
+        font-size: 1.2rem;
+    }
+
+    .carousel-inner img {
+        transition: transform 2s ease-in-out;
+    }
+    .carousel-inner img:hover {
+        transform: scale(1.05);
+    }
+
+    .carousel-caption {
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    #contact {
+        background-color: #198754;
+        color: white;
+        text-align: center;
+    }
+    #contact h2,
+    #contact p {
+        color: white;
+    }
+
+    .social-icons a {
+        color: white;
+        font-size: 2rem;
+        margin: 0 15px;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .social-icons a:hover {
+        transform: scale(1.2);
+        color: #d4edda;
+    }
+
+    #products {
+        background-color: #f8f9fa;
+    }
+
+    .product-card {
+        animation: fadeInUp 2s ease-in-out;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: white;
+    }
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    .product-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .product-price {
+        color: #198754;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    /* 🌿 Chatbot styles */
+    #shopbot-container {
+        z-index: 1050;
+    }
+    #shopbot-window {
+        width: 320px;
+        border-radius: 15px;
+        display: none;
+    }
+</style>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4 welcome-text">Welcome to Pranav Stores!</h1>
+    <p class="text-center mb-5 sub-text">Shop your favorite products easily.</p>
+
+    <!-- 🌿 Carousel -->
+    <div id="storeCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#storeCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#storeCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#storeCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static 'images/carousel4.jpg' %}" class="d-block w-100" alt="Product 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Product 1</h5>
+                    <p>Best deals on Product 1.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/carousel5.jpg' %}" class="d-block w-100" alt="Product 2">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Product 2</h5>
+                    <p>Exclusive offers on Product 2.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/carousel6.jpg' %}" class="d-block w-100" alt="Product 3">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Product 3</h5>
+                    <p>New arrivals of Product 3.</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#storeCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#storeCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</div>
+
+<!-- 🌿 About Section -->
+<section id="about" class="bg-light">
+    <div class="container">
+        <h2 class="text-center text-success mb-4">About Pranav Stores</h2>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <img src="{% static 'images/pranavstores.jpg' %}" class="img-fluid rounded shadow" alt="About Us">
+            </div>
+            <div class="col-md-6">
+                <h4 class="text-success">Our Story</h4>
+                <p>Pranav Stores began with the goal of providing high-quality products at the best prices. We value trust, quality, and customer satisfaction above all.</p>
+                <p>Our journey continues as we expand our services and bring innovation to every customer experience. We are passionate about making shopping easy and enjoyable.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 🌿 Products Section -->
+<section id="products" class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center text-success mb-5">View Our Products</h2>
+    <div class="row text-center g-4">
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="card product-card">
+          <img src="{% static 'images/product1.jpg' %}" class="card-img-top" alt="Organic Honey">
+          <div class="card-body">
+            <h5 class="card-title">Organic Honey</h5>
+            <p class="card-text">Pure, natural honey sourced from organic farms for a healthy lifestyle.</p>
+            <p class="product-price">₹299</p>
+            <a href="{% url 'products' %}" class="btn btn-success">Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="card product-card">
+          <img src="{% static 'images/product2.jpg' %}" class="card-img-top" alt="Herbal Soap">
+          <div class="card-body">
+            <h5 class="card-title">Herbal Soap</h5>
+            <p class="card-text">Gentle handmade soap infused with essential oils and herbal extracts.</p>
+            <p class="product-price">₹149</p>
+            <a href="{% url 'products' %}" class="btn btn-success">Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="card product-card">
+          <img src="{% static 'images/product3.jpg' %}" class="card-img-top" alt="Green Tea Pack">
+          <div class="card-body">
+            <h5 class="card-title">Green Tea Pack</h5>
+            <p class="card-text">Relax and refresh yourself with our premium organic green tea blends.</p>
+            <p class="product-price">₹199</p>
+            <a href="{% url 'products' %}" class="btn btn-success">Shop Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'products' %}" class="btn btn-outline-success">Browse All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 Contact Section -->
+<section id="contact">
+    <div class="container">
+        <h2 class="mb-4">Contact Us</h2>
+        <p class="mb-4">Stay connected with us through social media!</p>
+
+        <div class="social-icons mb-4">
+            <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="bi bi-twitter"></i></a>
+        </div>
+
+        <p><strong>Email:</strong> support@pranavstores.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Address:</strong> Kochi, Kerala, India</p>
+    </div>
+</section>
+
+<!-- 💬 Floating Chatbot (ShopBot) -->
+<div id="shopbot-container" class="position-fixed bottom-0 end-0 p-4">
+  <div id="shopbot-window" class="card shadow-lg">
+    <div class="card-header bg-success text-white fw-bold d-flex justify-content-between align-items-center">
+      ShopBot 🤖
+      <button id="close-bot" class="btn btn-sm btn-light">×</button>
+    </div>
+    <div class="card-body bg-light" id="shopbot-chat" style="height: 280px; overflow-y: auto;">
+      <div class="bot-msg text-success fw-semibold">👋 Hi there! I’m ShopBot from Pranav Stores!</div>
+      <div class="bot-msg text-success">How can I help you today?</div>
+    </div>
+    <div class="card-footer bg-white">
+      <form id="shopbot-form" class="d-flex">
+        <input type="text" id="shopbot-input" class="form-control me-2" placeholder="Type a message..." required>
+        <button type="submit" class="btn btn-success">Send</button>
+      </form>
+    </div>
+  </div>
+  <button id="shopbot-toggle" class="btn btn-success rounded-circle p-3 shadow">💬</button>
+</div>
+
+<script>
+  const toggleBot = document.getElementById("shopbot-toggle");
+  const chatWindow = document.getElementById("shopbot-window");
+  const closeBot = document.getElementById("close-bot");
+  const chatBox = document.getElementById("shopbot-chat");
+  const chatForm = document.getElementById("shopbot-form");
+  const chatInput = document.getElementById("shopbot-input");
+
+  toggleBot.addEventListener("click", () => {
+    chatWindow.style.display = "block";
+    toggleBot.style.display = "none";
+  });
+
+  closeBot.addEventListener("click", () => {
+    chatWindow.style.display = "none";
+    toggleBot.style.display = "block";
+  });
+
+  const responses = {
+    "hi": "👋 Hello! Welcome to Pranav Stores.",
+    "hello": "🌿 Hi there! I’m ShopBot, your shopping assistant.",
+    "how to buy": "🛍️ Go to the Products page and click 'Add to Cart' for any item.",
+    "payment": "💳 We support UPI, Card, and Cash on Delivery.",
+    "cart": "🧺 Your cart shows everything you added. You can update or remove items there.",
+    "checkout": "✅ Go to your cart and click 'Buy Now' to checkout.",
+    "order": "📦 Once payment is done, your order is confirmed and ready for delivery.",
+    "bye": "👋 Goodbye! Have a great shopping day!",
+    "default": "🤖 Sorry, I didn’t understand that. Try asking about 'buy', 'cart', or 'payment'."
+  };
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const userMsg = chatInput.value.trim().toLowerCase();
+    if (!userMsg) return;
+
+    const userDiv = document.createElement("div");
+    userDiv.classList.add("text-end", "fw-bold", "my-2");
+    userDiv.textContent = "You: " + chatInput.value;
+    chatBox.appendChild(userDiv);
+
+    const botDiv = document.createElement("div");
+    botDiv.classList.add("text-success", "my-2");
+    const reply = responses[userMsg] || responses["default"];
+
+    setTimeout(() => {
+      botDiv.textContent = "ShopBot: " + reply;
+      chatBox.appendChild(botDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    chatInput.value = "";
+  });
+</script>
+
+{% endblock %}
